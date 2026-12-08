@@ -1,0 +1,15 @@
+# @package _global_
+#
+# newton_step_hvp_eigdamp_batch_rel (relative residual loss, geometry-only
+# student) plus the soft-subspace step loss of soft_subspace. The counterpart
+# of newton_step_hvp_eigdamp_batch_fin_rel_soft WITHOUT the reference forces as
+# an input: the ablation of the force input.
+#
+#   spktrain experiment=newton_step_hvp_eigdamp_batch_rel_soft \
+#       data.dataset.datapath=/path/to/db_with_e_min_and_soft_vecs.db \
+#       globals.ref_model_path=/path/to/teacher globals.ref_model_format=torch
+
+defaults:
+  - newton_step_hvp_eigdamp_batch_rel
+  - soft_subspace
+  - _self_
